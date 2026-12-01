@@ -34,40 +34,42 @@ function WorkExperienceCard({ workExp }: { workExp: workExp }): ReactNode {
           onClick={() => setModalOpen(true)}
         />
 
-        <Modal
-          title={null}
-          open={modalOpen}
-          onCancel={() => setModalOpen(false)}
-          okButtonProps={{ style: { display: "none" } }}
-          cancelButtonProps={{ style: { display: "none" } }}
-          width={"700px"}
-        >
-          <div className="flex flex-row flex-nowrap items-center">
-            <div className="[150px]">
-              <img src={workExp.imageURL} height={80} width={80}></img>
-            </div>
-            <div className="px-0 sm:px-3 md:px-3 lg:px-3 py-0  flex flex-col justify-between  h-full w-full">
-              <div className="text-l font-mono font-bold flex justify-between w-full">
-                <div>{workExp.organizationName}</div>
-                <div className="text-m font-mono font-light italic flex-none">{`${workExp.start} — ${workExp.end}`}</div>
+        {workExp.jobResponsibilites.length > 0 && (
+          <Modal
+            title={null}
+            open={modalOpen}
+            onCancel={() => setModalOpen(false)}
+            okButtonProps={{ style: { display: "none" } }}
+            cancelButtonProps={{ style: { display: "none" } }}
+            width={"700px"}
+          >
+            <div className="flex flex-row flex-nowrap items-center">
+              <div className="[150px]">
+                <img src={workExp.imageURL} height={80} width={80}></img>
               </div>
-              <div className="text-m font-mono font-light">{`${workExp.role}`}</div>
-              <Separator />
-            </div>
-          </div>
-          <h2 className="text-xl font-mono font-bold p-2">{"Experience"}</h2>
-          <div className="text-m font-mono py-2 flex flex-col gap-1">
-            {workExp.jobResponsibilites.map((val, index) => (
-              <>
-                <div className="flex flex-row gap-1 justify-center">
-                  <RightOutlined className="!text-violet-600  text-xl" />
-                  <li key={index}>{val}</li>
+              <div className="px-0 sm:px-3 md:px-3 lg:px-3 py-0  flex flex-col justify-between  h-full w-full">
+                <div className="text-l font-mono font-bold flex justify-between w-full">
+                  <div>{workExp.organizationName}</div>
+                  <div className="text-m font-mono font-light italic flex-none">{`${workExp.start} — ${workExp.end}`}</div>
                 </div>
+                <div className="text-m font-mono font-light">{`${workExp.role}`}</div>
                 <Separator />
-              </>
-            ))}
-          </div>
-        </Modal>
+              </div>
+            </div>
+            <h2 className="text-xl font-mono font-bold p-2">{"Experience"}</h2>
+            <div className="text-m font-mono py-2 flex flex-col gap-1">
+              {workExp.jobResponsibilites.map((val, index) => (
+                <>
+                  <div className="flex flex-row gap-1 justify-center">
+                    <RightOutlined className="!text-violet-600  text-xl" />
+                    <li key={index}>{val}</li>
+                  </div>
+                  <Separator />
+                </>
+              ))}
+            </div>
+          </Modal>
+        )}
       </Card>
     </div>
   );
